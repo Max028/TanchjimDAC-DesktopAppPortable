@@ -23,7 +23,7 @@ Every write was sent as a HID output report, read back with the matching read co
 passed: volume (`04`, tested downwards only), balance (`05 p1 p2` -> reply A2 `[5]`=p1, `[6]`=p2), gain (`02`),
 all five filters (`01` 00-04), output mode (`08`) and DRE (`09`, 00 = on). The LED command (`06`) was not sent.
 After a write the reply buffer holds a write acknowledgement `00 A5 <cmd> <p1> <p2> 00 00 xx`: the first byte is `00`,
-not `A1`. Which ear the balance bytes attenuate still has to be checked by listening.
+not `A1`. Balance direction confirmed by listening on 2026-11-28: towards L keeps the left ear loud, towards R the right ear.
 
 ## Windows transport: verified on the LUNA AT (2026-11-27, firmware 7)
 
