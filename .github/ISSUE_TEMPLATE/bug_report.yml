@@ -1,0 +1,70 @@
+name: Bug report
+description: Something does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check that you are on the [latest release](../releases/latest) first.
+        Do not paste personal data: the app never needs your name, email or file paths.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Plug in the DAC
+        2. Open Tanchjim Desk
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: Tanchjim Desk version
+      description: Right-click TanchjimDesk.exe → Properties → Details → Product version.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: DAC model
+      options:
+        - LUNA AT
+        - LUNA
+        - SPACE
+        - Other / not recognized
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: DAC firmware
+      description: Shown next to the status under the artwork, if it connects.
+      placeholder: "7"
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Press Win+R, type `winver`.
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+  - type: dropdown
+    id: driver
+    attributes:
+      label: Official TANCHJIM Windows app or driver
+      options:
+        - Not installed
+        - Installed (TANCHJIM software or its libusb driver)
+        - Not sure
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or error message
+      description: A screenshot of the app or the exact text of the red error banner helps a lot.

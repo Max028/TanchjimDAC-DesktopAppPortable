@@ -1,0 +1,25 @@
+# Build output
+bin/
+obj/
+dist/
+publish/
+*.exe
+*.zip
+
+# User data written next to the exe (settings)
+TanchjimData/
+
+# Third-party reference material (cloned repos, files extracted from the official app)
+research/tanchjim-web/
+research/contour/
+research/apk-assets/
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,243 @@
+<Window x:Class="TanchjimDesk.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:TanchjimDesk"
+        Title="Tanchjim Desk" Icon="Assets/app.ico" Width="1000" Height="700" MinWidth="900" MinHeight="660"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" ResizeBorderThickness="6" CornerRadius="0"
+                      GlassFrameThickness="0,0,0,1" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+  <Grid x:Name="Root">
+
+    <!-- ============ Title bar ============ -->
+    <DockPanel x:Name="TitleBar" Height="40" VerticalAlignment="Top">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button x:Name="SettingsButton" Style="{StaticResource LangBtn}" Click="Settings_Click"
+                    ToolTip="{x:Static local:L.SettingsTitle}" AutomationProperties.Name="{x:Static local:L.SettingsTitle}">
+                <TextBlock Text="&#xE713;" Margin="14,0" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13"
+                           VerticalAlignment="Center"/>
+            </Button>
+            <Button x:Name="LangButton" Style="{StaticResource LangBtn}" Click="Language_Click" Margin="0,0,6,0"
+                    ToolTip="{x:Static local:L.LanguageTitle}" AutomationProperties.Name="{x:Static local:L.LanguageTitle}">
+                <StackPanel Orientation="Horizontal" Margin="12,0">
+                    <TextBlock Text="&#xE774;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="LangCode" Margin="7,0,0,0" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource CaptionBtn}" Content="&#xE921;" Click="Minimize_Click"
+                    ToolTip="{x:Static local:L.Minimize}" AutomationProperties.Name="{x:Static local:L.Minimize}"/>
+            <Button x:Name="MaxButton" Style="{StaticResource CaptionBtn}" Content="&#xE922;" Click="Maximize_Click"
+                    ToolTip="{x:Static local:L.Maximize}" AutomationProperties.Name="{x:Static local:L.Maximize}"/>
+            <Button Style="{StaticResource CloseBtn}" Content="&#xE8BB;" Click="Close_Click"
+                    ToolTip="{x:Static local:L.Close}" AutomationProperties.Name="{x:Static local:L.Close}"/>
+        </StackPanel>
+        <StackPanel x:Name="TitleContent" Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center">
+            <Image Source="Assets/app.ico" Width="18" Height="18" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <TextBlock Text="TANCHJIM" Margin="10,0,0,0" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <TextBlock Text="Desk" Margin="5,0,0,0" FontSize="12" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+        </StackPanel>
+    </DockPanel>
+
+    <Grid Margin="20,44,20,20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ============ Left: the device, as on the app's device card ============ -->
+        <DockPanel>
+            <!-- Volume limit: a desktop extra, kept out of the phone-style list -->
+            <ContentControl DockPanel.Dock="Bottom" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="18,14"
+                            ToolTip="{x:Static local:L.LimitHint}">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock x:Name="LimitText" DockPanel.Dock="Right" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{x:Static local:L.LimitTitle}" Style="{StaticResource Title}" FontSize="14"/>
+                    </DockPanel>
+                    <Slider x:Name="LimitSlider" Style="{StaticResource PlainSlider}" Minimum="10" Maximum="60" Margin="0,6,0,0"
+                            AutomationProperties.Name="{x:Static local:L.LimitName}"/>
+                </StackPanel>
+            </ContentControl>
+
+            <ContentControl Style="{StaticResource Card}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <!-- Asano Tanchi artwork of the connected model -->
+                    <Border CornerRadius="16,16,0,0" Background="{StaticResource SoftGradient}">
+                        <Grid x:Name="Rings">
+                            <Ellipse Width="200" Height="200" Stroke="#B3FFFFFF" StrokeThickness="10"/>
+                            <Ellipse Width="140" Height="140" Stroke="#CCFFFFFF" StrokeThickness="10"/>
+                            <Ellipse Width="80" Height="80" Stroke="#E6FFFFFF" StrokeThickness="10"/>
+                        </Grid>
+                    </Border>
+                    <Border x:Name="KeyVisual" CornerRadius="16,16,0,0" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><ScaleTransform x:Name="KeyVisualScale"/></Border.RenderTransform>
+                        <Border.Background>
+                            <ImageBrush x:Name="KeyVisualBrush" Stretch="UniformToFill" AlignmentY="Top">
+                                <ImageBrush.RelativeTransform>
+                                    <ScaleTransform x:Name="KeyVisualBreath" CenterX="0.5" CenterY="0.4"/>
+                                </ImageBrush.RelativeTransform>
+                            </ImageBrush>
+                        </Border.Background>
+                    </Border>
+
+                    <Border Grid.Row="1" CornerRadius="0,0,16,16" Background="{StaticResource SoftGradient}" Padding="18,14,18,16">
+                        <StackPanel>
+                            <TextBlock x:Name="ModelTitle" Text="TANCHJIM" FontFamily="{StaticResource Display}" FontSize="22"
+                                       FontWeight="SemiBold"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="{StaticResource Faint}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="StatusText" Margin="7,0,0,0" Foreground="{StaticResource Muted}"
+                                           Text="{x:Static local:L.Searching}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="FirmwareText" Margin="10,0,0,0" Foreground="{StaticResource Faint}"/>
+                            </StackPanel>
+                            <TextBlock x:Name="ModelNote" Style="{StaticResource Hint}" Margin="0,4,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </ContentControl>
+        </DockPanel>
+
+        <!-- ============ Right: the app's DAC page (fragment_decoding_ear_amplifier), same order ============ -->
+        <DockPanel Grid.Column="2">
+            <Border x:Name="ErrorBanner" DockPanel.Dock="Top" Background="{StaticResource DangerBg}" CornerRadius="12"
+                    Padding="14,8" Margin="0,0,0,12" Visibility="Collapsed">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource IconBtn}" Content="✕" Click="DismissError_Click"
+                            ToolTip="{x:Static local:L.Close}"/>
+                    <TextBlock x:Name="ErrorText" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource Danger}"/>
+                </DockPanel>
+            </Border>
+
+            <StackPanel x:Name="Controls">
+                <!-- Current volume -->
+                <ContentControl Style="{StaticResource Card}" Padding="20,16,20,18">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock x:Name="StepText" DockPanel.Dock="Right" Foreground="{StaticResource Faint}"
+                                       VerticalAlignment="Bottom" Margin="10,0,0,3"/>
+                            <TextBlock DockPanel.Dock="Right" VerticalAlignment="Bottom">
+                                <Run x:Name="DbText" Text="—" FontFamily="{StaticResource Display}" FontSize="24" FontWeight="SemiBold"/>
+                                <Run x:Name="DbUnit" Text=" dB" Foreground="{StaticResource Muted}"/>
+                            </TextBlock>
+                            <TextBlock Text="{x:Static local:L.CurrentVolume}" Style="{StaticResource Title}" VerticalAlignment="Bottom"
+                                       Margin="0,0,0,3"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,14,0,0">
+                            <Button DockPanel.Dock="Left" Style="{StaticResource Btn}" Click="VolumeDown_Click"
+                                    ToolTip="{x:Static local:L.HalfDbDown}" AutomationProperties.Name="{x:Static local:L.HalfDbDown}">
+                                <TextBlock Text="&#xE738;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10"/>
+                            </Button>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource Btn}" Click="VolumeUp_Click"
+                                    ToolTip="{x:Static local:L.HalfDbUp}" AutomationProperties.Name="{x:Static local:L.HalfDbUp}">
+                                <TextBlock Text="&#xE710;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10"/>
+                            </Button>
+                            <Slider x:Name="VolumeSlider" Style="{StaticResource VolumeBar}" Margin="12,0"
+                                    AutomationProperties.Name="{x:Static local:L.VolumeName}"/>
+                        </DockPanel>
+                    </StackPanel>
+                </ContentControl>
+
+                <!-- Settings list: value on the right, a click opens the options -->
+                <ContentControl Style="{StaticResource Card}" Margin="0,14,0,0" Padding="8">
+                    <StackPanel>
+                        <Button x:Name="SampleRateRow" Style="{StaticResource Row}" IsEnabled="False">
+                            <DockPanel>
+                                <TextBlock x:Name="SampleRateValue" DockPanel.Dock="Right" Foreground="{StaticResource Muted}"/>
+                                <TextBlock Text="{x:Static local:L.SampleRateRow}"/>
+                            </DockPanel>
+                        </Button>
+                        <Button x:Name="GainRow" Style="{StaticResource Row}" Click="GainRow_Click">
+                            <DockPanel>
+                                <TextBlock x:Name="GainValue" DockPanel.Dock="Right" Foreground="{StaticResource Muted}"/>
+                                <TextBlock Text="{x:Static local:L.GainRow}"/>
+                            </DockPanel>
+                        </Button>
+                        <Button x:Name="FilterRow" Style="{StaticResource Row}" Click="FilterRow_Click">
+                            <DockPanel>
+                                <TextBlock x:Name="FilterValue" DockPanel.Dock="Right" Foreground="{StaticResource Muted}"
+                                           TextTrimming="CharacterEllipsis" MaxWidth="330"/>
+                                <TextBlock Text="{x:Static local:L.FilterRow}"/>
+                            </DockPanel>
+                        </Button>
+                        <Button x:Name="DacModeRow" Style="{StaticResource Row}" Click="DacModeRow_Click">
+                            <DockPanel>
+                                <TextBlock x:Name="DacModeValue" DockPanel.Dock="Right" Foreground="{StaticResource Muted}"/>
+                                <TextBlock Text="{x:Static local:L.DacModeRow}"/>
+                            </DockPanel>
+                        </Button>
+                        <Button x:Name="LightingRow" Style="{StaticResource Row}" Click="LightingRow_Click">
+                            <DockPanel>
+                                <TextBlock x:Name="LightingValue" DockPanel.Dock="Right" Foreground="{StaticResource Muted}"/>
+                                <TextBlock Text="{x:Static local:L.LightingRow}"/>
+                            </DockPanel>
+                        </Button>
+                    </StackPanel>
+                </ContentControl>
+
+                <!-- DRE optimization -->
+                <ContentControl Style="{StaticResource Card}" Margin="0,14,0,0" Padding="20,6,12,6">
+                    <StackPanel>
+                        <DockPanel>
+                            <ToggleButton x:Name="DreSwitch" DockPanel.Dock="Right" Style="{StaticResource Switch}" Click="DreSwitch_Click"
+                                          AutomationProperties.Name="{x:Static local:L.DreRow}"/>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{x:Static local:L.DreRow}" FontSize="14" VerticalAlignment="Center"/>
+                                <Image Source="Assets/ui/help.png" Width="16" Height="16" Margin="8,0,0,0" VerticalAlignment="Center"
+                                       RenderOptions.BitmapScalingMode="HighQuality" ToolTipService.ShowDuration="30000">
+                                    <Image.ToolTip>
+                                        <ToolTip MaxWidth="360">
+                                            <TextBlock Text="{x:Static local:L.DreHint}" TextWrapping="Wrap"/>
+                                        </ToolTip>
+                                    </Image.ToolTip>
+                                </Image>
+                            </StackPanel>
+                        </DockPanel>
+                        <TextBlock x:Name="DreNote" Style="{StaticResource Hint}" Margin="0,0,0,8" Visibility="Collapsed"/>
+                    </StackPanel>
+                </ContentControl>
+
+                <!-- Channel balance -->
+                <TextBlock Text="{x:Static local:L.ChannelBalance}" Style="{StaticResource Title}" Margin="6,18,0,10"/>
+                <ContentControl Style="{StaticResource Card}" Padding="16,12">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Left" Style="{StaticResource IconBtn}" Padding="10,6" Click="BalanceLeft_Click"
+                                    ToolTip="{x:Static local:L.BalanceLeft}" AutomationProperties.Name="{x:Static local:L.BalanceLeft}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="Assets/ui/balance-left.png" Width="7" Height="10" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <TextBlock Text="L" Margin="6,0,0,0" FontWeight="SemiBold" Foreground="{StaticResource Text}"/>
+                                </StackPanel>
+                            </Button>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource IconBtn}" Padding="10,6" Click="BalanceRight_Click"
+                                    ToolTip="{x:Static local:L.BalanceRight}" AutomationProperties.Name="{x:Static local:L.BalanceRight}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="R" Margin="0,0,6,0" FontWeight="SemiBold" Foreground="{StaticResource Text}"/>
+                                    <Image Source="Assets/ui/balance-right.png" Width="7" Height="10" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                </StackPanel>
+                            </Button>
+                            <Grid Margin="8,0">
+                                <Border Width="2" Height="14" Background="{StaticResource Faint}" HorizontalAlignment="Center"/>
+                                <Slider x:Name="BalanceSlider" Style="{StaticResource PlainSlider}" Minimum="-40" Maximum="40"
+                                        AutomationProperties.Name="{x:Static local:L.BalanceName}"/>
+                            </Grid>
+                        </DockPanel>
+                        <TextBlock x:Name="BalanceText" HorizontalAlignment="Center" Foreground="{StaticResource Muted}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </ContentControl>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+  </Grid>
+</Window>

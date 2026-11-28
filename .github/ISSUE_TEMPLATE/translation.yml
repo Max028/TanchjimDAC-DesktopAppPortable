@@ -1,0 +1,42 @@
+name: Translation fix
+description: A text is wrong, unnatural or too long in your language.
+title: "Translation: "
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        All texts are in [`TanchjimDesk/L.cs`](../blob/main/TanchjimDesk/L.cs): each entry lists Italian, English, Chinese,
+        Japanese, French, German, Spanish and Portuguese (Brazil) in this order. You can also open a pull request directly.
+        Setting names follow the official TANCHJIM app where it has them; technical names (NOS, Class AB, DRE, dB, Vrms)
+        stay as they are on purpose.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Français
+        - Deutsch
+        - Español
+        - Português (Brasil)
+        - 简体中文
+        - 日本語
+        - Italiano
+        - English
+    validations:
+      required: true
+  - type: textarea
+    id: fixes
+    attributes:
+      label: Current text → suggested text
+      description: One per line. A screenshot showing where the text appears is welcome.
+      placeholder: |
+        "Schneller Abfall mit Phasenkompensation" → "..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: native
+    attributes:
+      label: About you
+      options:
+        - label: I am a native speaker of this language

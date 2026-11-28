@@ -1,0 +1,117 @@
+# Builds TanchjimDesk.exe on every push and pull request.
+# Pushing a tag like v1.2.0 also publishes a GitHub Release with the exe and its SHA-256,
+# so every released binary can be traced to the public source it was built from.
+# Stable tags (no "-suffix") also update the Scoop manifest in bucket/.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Version from tag
+        id: version
+        shell: pwsh
+        run: |
+          # Tag builds take their version from the tag; other builds keep the csproj version and are marked dev.
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { 'dev' }
+          "value=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Publish
+        shell: pwsh
+        run: |
+          $extra = if ($env:GITHUB_REF_TYPE -eq 'tag') { "-p:Version=${{ steps.version.outputs.value }}" } else { $null }
+          dotnet publish TanchjimDesk -c Release -o dist $extra
+
+      - name: SHA-256
+        id: hash
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash dist/TanchjimDesk.exe -Algorithm SHA256).Hash
+          "value=$hash" >> $env:GITHUB_OUTPUT
+          "TanchjimDesk.exe SHA-256: $hash" >> $env:GITHUB_STEP_SUMMARY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TanchjimDesk-${{ steps.version.outputs.value }}
+          path: dist/TanchjimDesk.exe
+          if-no-files-found: error
+
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+      hash: ${{ steps.hash.outputs.value }}
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: TanchjimDesk-${{ needs.build.outputs.version }}
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          HASH: ${{ needs.build.outputs.hash }}
+        run: |
+          cat > notes.md <<EOF
+          **Download \`TanchjimDesk.exe\`** and run it — no installer, no admin rights (Windows 10/11 x64).
+          Windows SmartScreen may warn because the exe is not code-signed: *More info → Run anyway*.
+
+          Built by GitHub Actions from this tag's source.
+
+          SHA-256: \`$HASH\`
+          EOF
+          # Tags with a suffix (v1.3.0-beta.1) become pre-releases.
+          prerelease=""
+          if [[ "$TAG" == *-* ]]; then prerelease="--prerelease"; fi
+          gh release create "$TAG" TanchjimDesk.exe --repo "$GITHUB_REPOSITORY" $prerelease \
+            --title "Tanchjim Desk ${TAG#v}" --notes-file notes.md --generate-notes
+
+  scoop:
+    # Points the Scoop manifest (bucket/tanchjim-desk.json) at the new stable release.
+    if: github.ref_type == 'tag' && !contains(github.ref_name, '-')
+    needs: [build, release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Update manifest
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          HASH: ${{ needs.build.outputs.hash }}
+        run: |
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${VERSION}/TanchjimDesk.exe"
+          hash=$(echo "$HASH" | tr 'A-F' 'a-f')
+          jq --indent 4 --arg v "$VERSION" --arg u "$url" --arg h "$hash" \
+            '.version = $v | .architecture."64bit".url = $u | .architecture."64bit".hash = $h' \
+            bucket/tanchjim-desk.json > manifest.tmp
+          mv manifest.tmp bucket/tanchjim-desk.json
+          if git diff --quiet; then echo "Manifest already up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Scoop: tanchjim-desk ${VERSION}"
+          git push

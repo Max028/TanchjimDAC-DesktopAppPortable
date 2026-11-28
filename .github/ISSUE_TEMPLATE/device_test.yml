@@ -1,0 +1,60 @@
+name: LUNA / SPACE test report
+description: You own a LUNA or a SPACE? Tell us what works. Every report helps, even a short one.
+title: "Device test: "
+labels: [help wanted]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The LUNA and the SPACE use the same commands as the LUNA AT, but nobody has tested Tanchjim Desk on a real one yet.
+        **Start with a low volume and IEMs out of your ears** while you try the controls.
+        Tick what you checked; leave the rest empty.
+  - type: dropdown
+    id: model
+    attributes:
+      label: DAC model
+      options:
+        - LUNA
+        - SPACE
+        - LUNA AT
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tanchjim Desk version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: DAC firmware shown in the app
+      placeholder: "7"
+  - type: checkboxes
+    id: detection
+    attributes:
+      label: Detection
+      options:
+        - label: The app shows the right model name and artwork
+        - label: Status says Connected
+        - label: Sampling rate changes when playing 44.1 / 96 kHz or DSD (LUNA family)
+  - type: checkboxes
+    id: controls
+    attributes:
+      label: Controls (the DAC really changes)
+      options:
+        - label: Volume bar and ± buttons
+        - label: Gain low / high
+        - label: Wave filter
+        - label: DAC mode Class AB / Class H (LUNA family)
+        - label: Lighting on / off (SPACE)
+        - label: DAC DRE optimization switch
+        - label: Channel balance, and moving it towards L makes the left ear louder
+        - label: Volume limit pulls the volume back down
+        - label: Unplugging and replugging the DAC reconnects the app
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything wrong or surprising?
+      description: Controls that do nothing, wrong values, errors (copy the red banner text), screenshots.
