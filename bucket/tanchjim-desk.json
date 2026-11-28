@@ -1,13 +1,13 @@
 {
-    "version": "0.0.0",
+    "version": "1.0.0",
     "description": "Unofficial control app for TANCHJIM USB DACs (LUNA AT, LUNA, SPACE)",
     "homepage": "https://github.com/Max028/TanchjimDAC-DesktopAppPortable",
     "license": "MIT",
     "notes": "Settings are kept across updates. The version and hash are filled in by the first release.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Max028/TanchjimDAC-DesktopAppPortable/releases/download/v0.0.0/TanchjimDesk.exe",
-            "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+            "url": "https://github.com/Max028/TanchjimDAC-DesktopAppPortable/releases/download/v1.0.0/TanchjimDesk.exe",
+            "hash": "fb70b2d7ce69742490e252f3bbfdc127b2540247ca42ff35977378160445c023"
         }
     },
     "shortcuts": [
