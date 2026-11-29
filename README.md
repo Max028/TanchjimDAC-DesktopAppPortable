@@ -111,6 +111,15 @@ Writes: `01` filter, `02` gain, `04` volume, `05` balance, `06` LED, `08` DAC mo
 Reads: `A0` firmware, `A1` sample rate, `A2` volume and balance, `A3` filter/gain/LED, `A4` DAC mode/DRE.
 See `TanchjimDesk/Dac/LunaProtocol.cs` and `HidDacTransport.cs`.
 
+## Other apps in the series
+
+Portable, unofficial Windows apps for other USB DACs, built on the same structure:
+
+- [Leteciel Desk](https://github.com/Max028/LetecielDAC-DesktopAppPortable): LETECIEL Magivant and Magic Flute
+  (volume, gain, filters, balance, LED, presets).
+- [Hakugei Desk](https://github.com/Max028/HakugeiDAC-DesktopAppPortable): HAKUGEI ALC5686 ANC-DAC adapter
+  (5-band parametric EQ stored in the DAC).
+
 ## Credits
 
 - [tanchjim-web](https://github.com/IHaBiS02/tanchjim-web) (LUNA Control) by **IHaBiS02** documented the LUNA command set
