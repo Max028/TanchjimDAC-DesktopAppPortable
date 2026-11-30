@@ -9,11 +9,14 @@ Reference only. This is not app code.
 | `contour/` | Android EQ app. For Tanchjim it covers only the SPACE II (WalkPlay protocol, verified on hardware) |
 | `apk-assets/tail_volume.json` | 61-step volume table from the official app |
 | `apk-assets/*.png` | Product photos. Names checked in resources.arsc: `Zo` = LUNA, `w8` = SPACE, `2q` = SPACE II, `D5` = SPACE PRO, `iU` = DSP S, `st` = DSP MASTER |
+| `apk-assets/_contact-sheet.png` | The 48 largest images in the APK, with their file names |
+
+These folders are not in the repository (see `.gitignore`): they hold third-party material and stay on the
+maintainer's PC.
 
 Asano Tanchi illustrations in the APK exist only for the AT models: `res/Wj.png` = `ic_product_luna_at`,
 `res/Yj.png` = `ic_product_space_pro_at`, `q3` = RITA AT, `6C` = MINO AT, `cy` = ORIGIN AT. The app uses `Wj` for
-LUNA/LUNA AT and `Yj` for SPACE (the user's choice).
-| `apk-assets/_contact-sheet.png` | The 48 largest images in the APK, with their file names |
+LUNA/LUNA AT and `Yj` for SPACE (the maintainer's choice).
 
 Source APK: `Downloads\TANCHJIM.apk` (com.tanchjim.android). The Luna logic is in `device/typec/luna/LUNACommand`.
 

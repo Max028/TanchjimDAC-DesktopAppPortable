@@ -42,6 +42,9 @@ SPACE PRO and SPACE PRO AT (different command sets), and LETECIEL DACs.
 2. Plug in the DAC and run the exe. Windows SmartScreen may warn because the exe is not code-signed:
    choose *More info → Run anyway*, or build it yourself from source.
 
+Requirements: Windows 10 or 11, 64-bit. The app talks to the DAC through the standard Windows HID driver:
+it does not need, install or change any driver (the official Windows app's libusb filter driver is not required).
+
 ### With Scoop
 
 This repository is also a [Scoop](https://scoop.sh) bucket (available from the first release):
@@ -53,9 +56,6 @@ scoop install tanchjim-desk
 
 It adds a *Tanchjim Desk* Start menu shortcut, `scoop update tanchjim-desk` gets new releases,
 and settings are kept across updates.
-
-Requirements: Windows 10 or 11, 64-bit. The app talks to the DAC through the standard Windows HID driver:
-it does not need, install or change any driver (the official Windows app's libusb filter driver is not required).
 
 ## Privacy
 
@@ -105,7 +105,7 @@ cd tanchjim-desk
 claude
 ```
 
-Then ask in plain words, for example *"build the app and start it in LUNA demo mode"* or *"explain how the EQ is written to the DAC"*.
+Then ask in plain words, for example *"build the app and start it in LUNA simulation mode"* or *"explain how the volume is sent to the DAC"*.
 In the browser you can also fork the repo and open your fork at [claude.ai/code](https://claude.ai/code):
 reading and editing work there, but building and running a WPF app needs Windows, so test your changes locally.
 
@@ -115,7 +115,7 @@ reading and editing work there, but building and running a WPF app needs Windows
 dotnet run --project TanchjimDesk -- --demo=luna
 ```
 
-`--demo=space|luna|luna-at` shows the app without a DAC plugged in; anything that talks to the DAC has to be tested on a real one.
+`--demo=luna-at|luna|space` shows the app without a DAC plugged in; anything that talks to the DAC has to be tested on a real one.
 
 To share a change, push it to your fork and open a pull request.
 
