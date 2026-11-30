@@ -93,6 +93,32 @@ Every push to `main` is also built, and the exe is kept as a downloadable artifa
 Translations live in `TanchjimDesk/L.cs`: each text lists all eight languages side by side.
 Only Italian and English have been reviewed by a native speaker so far; corrections to the others are welcome.
 
+## Work on it yourself
+
+Anyone can take a copy of this project and test or change it on their own PC, with an AI assistant or by hand.
+
+**With [Claude Code](https://claude.com/claude-code)** (or any other coding assistant): clone the repo and start it in the folder.
+
+```bash
+git clone https://github.com/Max028/TanchjimDAC-DesktopAppPortable.git tanchjim-desk
+cd tanchjim-desk
+claude
+```
+
+Then ask in plain words, for example *"build the app and start it in LUNA demo mode"* or *"explain how the EQ is written to the DAC"*.
+In the browser you can also fork the repo and open your fork at [claude.ai/code](https://claude.ai/code):
+reading and editing work there, but building and running a WPF app needs Windows, so test your changes locally.
+
+**By hand**: open the folder in Visual Studio 2022, Rider or VS Code with the C# Dev Kit, then
+
+```bash
+dotnet run --project TanchjimDesk -- --demo=luna
+```
+
+`--demo=space|luna|luna-at` shows the app without a DAC plugged in; anything that talks to the DAC has to be tested on a real one.
+
+To share a change, push it to your fork and open a pull request.
+
 ## Contributing
 
 Help is welcome, especially in two areas. Each has its own form under [New issue](../../issues/new/choose):
